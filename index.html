@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors — vs the Machine</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1><span class="s1">ROCK</span><span class="s2">PAPER</span><span class="s3">SCISSORS</span></h1>
+    <div class="tagline">Play against the machine — your webcam reads the throw</div>
+  </header>
+
+  <div class="scoreboard">
+    <div class="score-cell"><div class="label">You</div><div class="num" id="you-score">0</div></div>
+    <div class="score-vs">VS</div>
+    <div class="score-cell"><div class="label">Machine</div><div class="num" id="cpu-score">0</div></div>
+  </div>
+
+  <div class="stage">
+    <div class="panel">
+      <div class="panel-label">Your hand</div>
+      <div id="webcam-container">
+        <div class="scanline"></div>
+        <div style="color:#8a8377;font-size:12px;text-align:center;padding:20px;" id="cam-placeholder">
+          Tap "Enable Camera" below to start
+        </div>
+      </div>
+      <div class="bars" id="label-container"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">Machine's hand</div>
+      <div class="cpu-face" id="cpu-face">
+        <span class="cpu-icon" id="cpu-icon">?</span>
+      </div>
+      <div class="status" id="status">
+        <div class="big" id="status-big">Ready</div>
+        <div class="sub" id="status-sub">Show your best rock, paper or scissors</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint" id="round-hint">Round results need at least a few confident frames to lock in a throw.</div>
+
+  <div class="controls">
+    <button id="enable-btn">Enable Camera</button>
+    <button id="play-btn" disabled>Play Round</button>
+    <button id="reset-btn" class="ghost">Reset Score</button>
+  </div>
+
+  <div class="history" id="history"></div>
+
+  <footer>Model served from Teachable Machine · nothing leaves your browser</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
